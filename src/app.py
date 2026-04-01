@@ -60,9 +60,10 @@ st.markdown("""
 # 데이터 로드 함수
 @st.cache_data
 def load_data():
-    base_path = "project_movie_all2/data"
-    master = pd.read_csv(f"{base_path}/movie_master.csv")
-    audience = pd.read_csv(f"{base_path}/kobis_audience.csv")
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_path = os.path.join(os.path.dirname(current_dir), "data")
+    master = pd.read_csv(os.path.join(base_path, "movie_master.csv"))
+    audience = pd.read_csv(os.path.join(base_path, "kobis_audience.csv"))
     # 관객수 데이터 날짜 처리
     if 'targetDt' in audience.columns:
         audience['targetDt'] = pd.to_datetime(audience['targetDt'], format='%Y%m%d')
